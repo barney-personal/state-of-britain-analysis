@@ -25,10 +25,13 @@ jobs:
       - name: Install dependencies
         run: npm install --include=dev
 
+      # ESLint 10 and Stylelint 17 require Node 20.19 or later.
       - name: Lint JavaScript
+        if: matrix.node-version != 18
         run: npm run lint:js
 
       - name: Lint CSS
+        if: matrix.node-version != 18
         run: npm run lint:css
 
       - name: Run unit tests
